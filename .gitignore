@@ -1,0 +1,26 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Node / React / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.local
+
+# Playwright Test Çıktıları
+playwright-report/
+test-results/
+blob-report/
+
+# Geçici SQL & Sistem Dosyaları
+SQLQuery*.sql
+.DS_Store
+Thumbs.db

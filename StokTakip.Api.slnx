@@ -1,0 +1,34 @@
+<Solution>
+  <Folder Name="/stok-takip-web/">
+    <File Path="../stok-takip-web/index.html" />
+    <File Path="../stok-takip-web/package.json" />
+    <File Path="../stok-takip-web/vite.config.js" />
+  </Folder>
+  <Folder Name="/stok-takip-web/src/">
+    <File Path="../stok-takip-web/src/App.css" />
+    <File Path="../stok-takip-web/src/App.jsx" />
+    <File Path="../stok-takip-web/src/index.css" />
+  </Folder>
+  <Project Path="../stok-takip-web/" Type="Website" DisplayName="stok-takip-web">
+    <BuildType Project="Debug" />
+    <Properties Name="WebsiteProperties">
+      <Property Name="Debug.AspNetCompiler.Debug" Value="&quot;True&quot;" />
+      <Property Name="Debug.AspNetCompiler.FixedNames" Value="&quot;false&quot;" />
+      <Property Name="Debug.AspNetCompiler.ForceOverwrite" Value="&quot;true&quot;" />
+      <Property Name="Debug.AspNetCompiler.PhysicalPath" Value="&quot;..\stok-takip-web\&quot;" />
+      <Property Name="Debug.AspNetCompiler.TargetPath" Value="&quot;PrecompiledWeb\localhost_56369\&quot;" />
+      <Property Name="Debug.AspNetCompiler.Updateable" Value="&quot;true&quot;" />
+      <Property Name="Debug.AspNetCompiler.VirtualPath" Value="&quot;/localhost_56369&quot;" />
+      <Property Name="Release.AspNetCompiler.Debug" Value="&quot;False&quot;" />
+      <Property Name="Release.AspNetCompiler.FixedNames" Value="&quot;false&quot;" />
+      <Property Name="Release.AspNetCompiler.ForceOverwrite" Value="&quot;true&quot;" />
+      <Property Name="Release.AspNetCompiler.PhysicalPath" Value="&quot;..\stok-takip-web\&quot;" />
+      <Property Name="Release.AspNetCompiler.TargetPath" Value="&quot;PrecompiledWeb\localhost_56369\&quot;" />
+      <Property Name="Release.AspNetCompiler.Updateable" Value="&quot;true&quot;" />
+      <Property Name="Release.AspNetCompiler.VirtualPath" Value="&quot;/localhost_56369&quot;" />
+      <Property Name="TargetFrameworkMoniker" Value="&quot;.NETFramework,Version%3Dv4.8&quot;" />
+      <Property Name="VWDPort" Value="&quot;56369&quot;" />
+    </Properties>
+  </Project>
+  <Project Path="StokTakip.Api.csproj" />
+</Solution>

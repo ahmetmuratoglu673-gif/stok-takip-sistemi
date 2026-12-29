@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
