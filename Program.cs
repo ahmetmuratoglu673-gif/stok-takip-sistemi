@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using StokTakip.Api.Data;
+using StokTakip.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +23,7 @@ else
         options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 }
 
-//  Frontend için CORS izni
+// Frontend için CORS izni
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
@@ -40,8 +41,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
 app.UseCors("AllowReact");
+app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 
@@ -49,6 +50,16 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
+
+    if (!db.Users.Any())
+    {
+        db.Users.Add(new User
+        {
+            Username = "admin",
+            PasswordHash = "admin123"
+        });
+        db.SaveChanges();
+    }
 }
 
 app.Run();
