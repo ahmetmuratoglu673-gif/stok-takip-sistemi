@@ -4,6 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using StokTakip.Api.Data;
 using StokTakip.Api.Models;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
