@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.EntityFrameworkCore;
 using StokTakip.Api.Data;
 using StokTakip.Api.Models;
@@ -51,13 +53,26 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
 
-    if (!db.Users.Any())
+    var adminHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("admin123")));
+    var admin = db.Users.FirstOrDefault(u => u.Username.ToLower() == "admin");
+
+    if (admin == null)
     {
         db.Users.Add(new User
         {
             Username = "admin",
-            PasswordHash = "admin123"
+            PasswordHash = adminHash,
+            IsAdmin = true,
+            IsActive = true
         });
+        db.SaveChanges();
+    }
+    else if (admin.PasswordHash == "admin123" || !admin.IsActive || !admin.IsAdmin)
+    {
+        admin.Username = "admin";
+        admin.PasswordHash = adminHash;
+        admin.IsAdmin = true;
+        admin.IsActive = true;
         db.SaveChanges();
     }
 }
